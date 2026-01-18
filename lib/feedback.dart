@@ -1,3 +1,4 @@
+import 'package:app/main.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:app/Delete.dart';
@@ -5,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:app/logo.dart';
 import 'package:app/mybutton.dart';
 import 'package:app/signup.dart';
-import 'package:app/dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
@@ -42,8 +42,7 @@ void _submitFeedback(BuildContext context) async {
   var resp;
   if (_feedbackController.text != "") {
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/insertfeedback.php";
+      String uri = path + "task_management_systems_api/insertfeedback.php";
       res = await http.post(Uri.parse(uri), body: {
         "feedback": _feedbackController.text,
       });

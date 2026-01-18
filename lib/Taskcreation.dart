@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -93,8 +91,7 @@ Future<void> createtask(BuildContext context) async {
         priority = 2;
       }
 
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/inserttask.php";
+      String uri = path + "/task_management_systems_api/inserttask.php";
       res = await http.post(Uri.parse(uri), body: {
         "Title": Title.text,
         "Description": Description.text,
@@ -117,8 +114,7 @@ Future<void> createtask(BuildContext context) async {
     } catch (e) {
       showTextDialog(context, e.toString());
       print(resp.body);
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": resp.body.toString(),
         "From_Table": "Task",

@@ -44,6 +44,7 @@ void showTextDialog(BuildContext context, String text) {
   );
 }
 
+final path = "https://f2bb-119-73-112-202.ngrok-free.app";
 final TextEditingController Emails = TextEditingController();
 final TextEditingController Passwords = TextEditingController();
 String Emailz = Emails.text;
@@ -112,9 +113,8 @@ class _DashBoardScreenState extends State<DashBoardScreen>
   Future<void> signinuser(BuildContext context) async {
     var response;
     if (Emailz != "" && Passwordz != "") {
-      String apiUrl =
-          "http://192.168.100.73/task_management_systems_api/validuser.php";
-
+      String apiUrl = path + "/task_management_systems_api/validuser.php";
+      print(apiUrl);
       try {
         response = await http.post(
           Uri.parse(apiUrl),
@@ -152,6 +152,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
       } catch (e) {
         showTextDialog(context, e.toString());
         print(response.body);
+        print(e);
       }
     }
   }
@@ -165,8 +166,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
     var response;
 
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/gettaskcategory.php";
+      String uri = path + "/task_management_systems_api/gettaskcategory.php";
       res = await http.post(Uri.parse(uri), body: {
         "Users_Id": Users_Id.toString(),
       });
@@ -188,8 +188,7 @@ class _DashBoardScreenState extends State<DashBoardScreen>
 
           if (Users_Id != 0 && task_name != "") {
             try {
-              String uri =
-                  "http://192.168.100.73/task_management_systems_api/searchtask.php";
+              String uri = path + "/task_management_systems_api/searchtask.php";
               response = await http.post(
                 Uri.parse(uri),
                 body: {

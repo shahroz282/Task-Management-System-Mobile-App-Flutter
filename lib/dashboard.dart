@@ -125,8 +125,7 @@ Future<void> savechanges(BuildContext context) async {
       Created_At != "") {
     var resp;
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/updateduser.php";
+      String uri = path + "/task_management_systems_api/updateduser.php";
       res = await http.post(Uri.parse(uri), body: {
         "Id": Ids.toString(),
         "Old_Email": Email.text,
@@ -154,8 +153,7 @@ Future<void> savechanges(BuildContext context) async {
       showTextDialog(context, e.toString());
       print(resp.body);
 
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": resp.body.toString(),
         "From_Table": "Users",
@@ -176,8 +174,7 @@ Future<void> categoryadd(BuildContext context) async {
   var response;
   if (Ids != "" && Category.text != "") {
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/insertcategory.php";
+      String uri = path + "/task_management_systems_api/insertcategory.php";
       res = await http.post(Uri.parse(uri), body: {
         "category_name": Category.text,
         "User_Id": Users_Id.toString(),
@@ -192,8 +189,7 @@ Future<void> categoryadd(BuildContext context) async {
       }
     } catch (e) {
       showTextDialog(context, e.toString());
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": resp.body.toString(),
         "From_Table": "Category",
@@ -210,8 +206,7 @@ Future<void> searchtask(BuildContext context) async {
   var response;
   if (Ids != 0 && search.text != "") {
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/searchtask.php";
+      String uri = path + "/task_management_systems_api/searchtask.php";
       response = await http.post(
         Uri.parse(uri),
         body: {
@@ -249,8 +244,7 @@ Future<void> searchtask(BuildContext context) async {
       }
     } catch (e) {
       showTextDialog(context, e.toString());
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": resp.body.toString(),
         "From_Table": "Task",
@@ -352,8 +346,7 @@ Future<void> gettaskcategory(BuildContext context) async {
   var response;
 
   try {
-    String uri =
-        "http://192.168.100.73/task_management_systems_api/gettaskcategory.php";
+    String uri = path + "/task_management_systems_api/gettaskcategory.php";
     res = await http.post(Uri.parse(uri), body: {
       "Users_Id": Users_Id.toString(),
     });
@@ -375,8 +368,7 @@ Future<void> gettaskcategory(BuildContext context) async {
 
         if (Users_Id != 0 && task_name != "") {
           try {
-            String uri =
-                "http://192.168.100.73/task_management_systems_api/searchtask.php";
+            String uri = path + "/task_management_systems_api/searchtask.php";
             response = await http.post(
               Uri.parse(uri),
               body: {
@@ -419,7 +411,7 @@ Future<void> gettaskcategory(BuildContext context) async {
           var dps;
           try {
             String uri =
-                "http://192.168.100.73/task_management_systems_api/deletescheduletask.php";
+                path + "/task_management_systems_api/deletescheduletask.php";
             dp = await http.post(Uri.parse(uri), body: {
               "created_at": created_at.toString(),
             });

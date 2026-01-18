@@ -1,8 +1,8 @@
+import 'package:app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:app/notification.dart'; // Assuming NotificationHelper is defined in this file
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:app/dashboard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -33,7 +33,7 @@ Future<void> getTaskCategory(BuildContext context) async {
 
     if (userId != 0) {
       String categoryUri =
-          "http://192.168.100.73/task_management_systems_api/gettaskcategory.php";
+          path + "/task_management_systems_api/gettaskcategory.php";
 
       var categoryResponse = await http.post(Uri.parse(categoryUri), body: {
         "Users_Id": userId.toString(),
@@ -73,8 +73,7 @@ Future<void> getTaskCategory(BuildContext context) async {
 
 Future<Map<String, dynamic>> searchTask(int userId, String taskName) async {
   try {
-    String searchUri =
-        "http://192.168.100.73/task_management_systems_api/searchtask.php";
+    String searchUri = path + "/task_management_systems_api/searchtask.php";
 
     var searchResponse = await http.post(Uri.parse(searchUri), body: {
       'Title': taskName,

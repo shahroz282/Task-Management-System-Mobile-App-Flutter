@@ -134,8 +134,7 @@ Future<void> updateTasks(BuildContext context) async {
       selectedPriority != "" &&
       Users_Id != 0) {
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/updatetask.php";
+      String uri = path + "/task_management_systems_api/updatetask.php";
       res = await http.post(Uri.parse(uri), body: {
         "Task_Id": Task_Id.toString(),
         "Old_Title": Title.toString(),
@@ -169,8 +168,7 @@ Future<void> updateTasks(BuildContext context) async {
       }
     } catch (e) {
       showTextDialog(context, e.toString());
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": e.toString(),
         "From_Table": "Task",

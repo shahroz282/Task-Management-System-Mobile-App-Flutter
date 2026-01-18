@@ -47,7 +47,7 @@ class _DeleteUserPageState extends State<DeleteUserPage> {
     var res;
     print('Username: $username');
     final String apiUrl =
-        "http://192.168.100.73/task_management_systems_api/deleterecord.php";
+        path + "/task_management_systems_api/deleterecord.php";
     if (username != "") {
       try {
         final response = await http.delete(

@@ -50,6 +50,36 @@ Future<DateTime?> selectDate(BuildContext context) async {
   return selectedDate;
 }
 
+//This function is used to show the alert dialog
+void showTextDialog(BuildContext context, String text) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Row(
+          children: [
+            Icon(
+              Icons.error,
+              color: Colors.red,
+            ),
+            SizedBox(width: 8),
+            Text('Alert'),
+          ],
+        ),
+        content: Text(text),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(); // Close the dialog
+            },
+            child: Text('OK'),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 var resp;
 String task = "";
 String category = "";
@@ -65,8 +95,7 @@ Future<void> givedata(String selectedtask, String selectedcategory) async {
       selectedcategory != "" &&
       dateController.text != "") {
     try {
-      String uri =
-          "http://192.168.100.73/task_management_systems_api/inserttaskcategory.php";
+      String uri = path + "/task_management_systems_api/inserttaskcategory.php";
       res = await http.post(Uri.parse(uri), body: {
         "task_name": selectedtask,
         "task_category": selectedcategory,
@@ -84,8 +113,7 @@ Future<void> givedata(String selectedtask, String selectedcategory) async {
     } catch (e) {
       print(e.toString());
       print(resp.body);
-      String uris =
-          "http://192.168.100.73/task_management_systems_api/insertlog.php";
+      String uris = path + "/task_management_systems_api/insertlog.php";
       var res = await http.post(Uri.parse(uris), body: {
         "Log_Title": resp.body.toString(),
         "From_Table": "Task_Category",
@@ -131,8 +159,7 @@ class _TaskSelectionScreenState extends State<TaskSelectionScreen> {
     var response;
     if (userId != 0) {
       try {
-        String uri =
-            "http://192.168.100.73/task_management_systems_api/gettask.php";
+        String uri = path + "/task_management_systems_api/gettask.php";
         res = await http.post(Uri.parse(uri), body: {
           "Users_Id": userId.toString(),
         });
@@ -156,8 +183,7 @@ class _TaskSelectionScreenState extends State<TaskSelectionScreen> {
       } catch (e) {
         print(e);
         print(response?.body);
-        String uris =
-            "http://192.168.100.73/task_management_systems_api/insertlog.php";
+        String uris = path + "/task_management_systems_api/insertlog.php";
         var res = await http.post(Uri.parse(uris), body: {
           "Log_Title": resp.body.toString(),
           "From_Table": "Task",
@@ -176,8 +202,7 @@ class _TaskSelectionScreenState extends State<TaskSelectionScreen> {
     var response;
     if (userId != 0) {
       try {
-        String uri =
-            "http://192.168.100.73/task_management_systems_api/getcategory.php";
+        String uri = path + "/task_management_systems_api/getcategory.php";
         res = await http.post(Uri.parse(uri), body: {
           "Users_Id": userId.toString(),
         });
@@ -201,8 +226,7 @@ class _TaskSelectionScreenState extends State<TaskSelectionScreen> {
       } catch (e) {
         print(e);
         print(response?.body);
-        String uris =
-            "http://192.168.100.73/task_management_systems_api/insertlog.php";
+        String uris = "http://127.0.0.1/hms/.php";
         var res = await http.post(Uri.parse(uris), body: {
           "Log_Title": resp.body.toString(),
           "From_Table": "Category",
